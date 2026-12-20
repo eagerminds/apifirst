@@ -271,7 +271,7 @@ test('JavaScript: the profile follows the ECMAScript edition; one UMD file, its 
   assert.equal(pkg.browser, 'dist/library-js.js');
   assert.equal(pkg.types, 'dist/library-js.d.ts');
   assert.equal(pkg.dependencies, undefined, 'the library has no dependencies');
-  assert.deepEqual(pkg.devDependencies, { acorn: '8.15.0', typescript: '6.0.3' });
+  assert.deepEqual(pkg.devDependencies, { acorn: '8.19.2', typescript: '6.0.3' });
   assert.deepEqual(library.artifact.toolchain, { node: '26.15.0' });
   assert.equal(file(library, '.tool-versions'), 'nodejs 26.15.0\n');
   assert.match(file(library, 'tsconfig.json'), /"skipLibCheck": false/, 'the declarations are what tsc checks');

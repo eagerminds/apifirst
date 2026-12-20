@@ -508,7 +508,7 @@ export const javascriptClient: Generator<JavaScriptSettings> = {
       id: 'es2017',
       description: 'ECMAScript 2017+ (async/await): browsers, Android and iOS WebViews, Node.js 18+',
       language: '>=2017',
-      settings: { ecmaVersion: 2017, acorn: '8.15.0', typescript: typescriptVersion('6.0') },
+      settings: { ecmaVersion: 2017, acorn: '8.19.2', typescript: typescriptVersion('6.0') },
     },
   ],
   artifactSchema: ARTIFACT_SCHEMA,
