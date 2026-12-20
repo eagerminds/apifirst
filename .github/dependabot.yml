@@ -1,5 +1,6 @@
 # Dependency updates of apifirst. The versions that generated libraries use (Spring Boot, Jackson,
 # Angular, PHPUnit...) live in the profiles of each generator and are updated by hand.
+# Commit messages follow Conventional Commits: build(deps): / build(deps-dev): / ci(deps):.
 version: 2
 updates:
   # The root workspace: the packages of the platform and the archetype share package-lock.json.
@@ -7,6 +8,10 @@ updates:
     directories: ["/"]
     schedule:
       interval: weekly
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
     groups:
       npm:
         patterns: ["*"]
@@ -18,6 +23,10 @@ updates:
     directories: ["/"]
     schedule:
       interval: weekly
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
     groups:
       docker:
         patterns: ["*"]
@@ -25,6 +34,10 @@ updates:
     directories: ["/", "/api-archetype/template"]
     schedule:
       interval: weekly
+    commit-message:
+      prefix: ci
+      prefix-development: ci
+      include: scope
     groups:
       github-actions:
         patterns: ["*"]

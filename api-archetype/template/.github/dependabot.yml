@@ -1,11 +1,16 @@
 # Dependency updates of the contract project: new versions of apifirst (@api-first/*, one pull
 # request for all of them), of the Node.js image and of the shared workflow.
+# Commit messages follow Conventional Commits: build(deps): / build(deps-dev): / ci(deps):.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
     groups:
       apifirst:
         patterns: ["@api-first/*"]
@@ -13,7 +18,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: ci
+      prefix-development: ci
+      include: scope
