@@ -1,0 +1,2 @@
+# The image copies nothing from the project (compose.yaml mounts it): keep the build context empty.
+*

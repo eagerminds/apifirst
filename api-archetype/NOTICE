@@ -1,0 +1,12 @@
+apifirst
+Copyright 2026 Eager Minds
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Created projects: the files that the archetype writes in a new contract project (contract,
+configuration, pipeline, README) are not subject to the license of apifirst. They belong to whoever
+creates the project, and they are provided "AS IS", without warranties or conditions of any kind.
+
+Generated code: the libraries that apifirst generates from a contract are not subject to the
+license of apifirst either. They belong to whoever generates them, who chooses their license with
+project.license in apifirst.yaml.

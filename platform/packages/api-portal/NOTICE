@@ -1,0 +1,9 @@
+apifirst
+Copyright 2026 Eager Minds
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Generated code: the libraries that apifirst generates from a contract are not subject to the
+license of apifirst. They belong to whoever generates them, who chooses their license with
+project.license in apifirst.yaml, and they are provided "AS IS", without warranties or conditions
+of any kind.

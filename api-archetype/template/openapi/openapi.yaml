@@ -1,0 +1,31 @@
+openapi: 3.1.0
+info:
+  title: {{title}}
+  version: {{initialVersion}}
+  description: |
+    Describe here what the API is for and who uses it.
+servers:
+  - url: https://api.{{organization}}.example/{{segment}}/v{{major}}
+    description: Production
+tags:
+  - name: Items
+    description: Sample resource; rename it or replace it with the resources of the API.
+security:
+  - bearerAuth: []
+paths:
+  /items:
+    $ref: ./paths/items.yaml
+  /items/{itemId}:
+    $ref: ./paths/item.yaml
+# Events the API emits to its subscribers (OpenAPI 3.1 webhooks): one post operation per event,
+# with the payload as a JSON body. Remove the section if the API emits none.
+webhooks:
+  item.created:
+    $ref: ./webhooks/item-created.yaml
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token issued by the corporate identity provider.

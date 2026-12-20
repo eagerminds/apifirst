@@ -1,0 +1,11 @@
+apifirst
+Copyright 2026 Eager Minds
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Created portals: the files that the archetype writes in a new portal (configuration, pipeline,
+README, scripts) are not subject to the license of apifirst. They belong to whoever creates the
+portal, and they are provided "AS IS", without warranties or conditions of any kind.
+
+The portal includes Swagger UI (swagger-ui-dist), by SmartBear Software, under the Apache-2.0
+license.

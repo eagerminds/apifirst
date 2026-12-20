@@ -1,0 +1,4 @@
+# Every text file is stored and checked out with LF line endings, also on Windows: the shell scripts
+# run in Linux containers, and contracts, release baselines and generated code must be byte for
+# byte the same on every machine.
+* text=auto eol=lf

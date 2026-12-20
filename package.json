@@ -1,0 +1,30 @@
+{
+  "name": "api-first",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contract-first OpenAPI platform: validation, compatibility analysis and library generation, and the archetypes of contract projects and of API portals.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "platform/packages/*",
+    "api-archetype",
+    "api-portal-archetype"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "tsc -b platform/packages/core platform/packages/java platform/packages/php platform/packages/api-portal platform/packages/swift platform/packages/typescript",
+    "clean": "rm -rf platform/packages/*/dist platform/packages/*/*.tsbuildinfo",
+    "test": "npm run build && npm run test:platform && npm run test:archetype && npm run test:packages",
+    "test:platform": "node --test \"platform/packages/*/dist/test/**/*.test.js\"",
+    "test:archetype": "npm test --workspace @api-first/create-api --workspace @api-first/create-api-portal",
+    "test:packages": "node scripts/package-test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/semver": "7.8.0",
+    "acorn": "8.15.0",
+    "typescript": "7.0.2"
+  }
+}

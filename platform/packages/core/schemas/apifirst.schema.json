@@ -1,0 +1,328 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://apifirst.example/schemas/apifirst.schema.json",
+  "title": "apifirst project configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "project",
+    "modules",
+    "targets"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "apifirst/v1"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "contract"
+      ],
+      "properties": {
+        "name": {
+          "description": "Logical name of the contract project.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "contract": {
+          "description": "Root file of the modular OpenAPI contract, relative to this file.",
+          "type": "string",
+          "minLength": 1
+        },
+        "initialVersion": {
+          "description": "Version of the first release. Defaults to 1.0.0.",
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "license": {
+          "description": "License of the generated libraries, as an SPDX expression (Apache-2.0, MIT, MIT OR Apache-2.0...). Without it they are proprietary.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.+:()-]+( +(AND|OR|WITH) +[A-Za-z0-9.+:()-]+)*$"
+        }
+      }
+    },
+    "standards": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rules": {
+          "description": "Per-rule overrides: off, warning, error, or an object with severity and options.",
+          "type": "object",
+          "properties": {
+            "pagination": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "off",
+                    "warning",
+                    "error"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "severity": {
+                      "enum": [
+                        "off",
+                        "warning",
+                        "error"
+                      ]
+                    },
+                    "options": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "style": {
+                          "description": "offset (default): page and size parameters, and page, size and totalItems in the page. cursor: cursor and size parameters, and an optional nextCursor in the page. any: each operation picks one.",
+                          "enum": [
+                            "offset",
+                            "cursor",
+                            "any"
+                          ]
+                        },
+                        "cursorParameter": {
+                          "description": "Name of the cursor query parameter (default: cursor).",
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "nextCursorProperty": {
+                          "description": "Name of the page property with the cursor of the next page (default: nextCursor).",
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "enum": [
+                  "off",
+                  "warning",
+                  "error"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "severity": {
+                    "enum": [
+                      "off",
+                      "warning",
+                      "error"
+                    ]
+                  },
+                  "options": {
+                    "type": "object"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "exceptions": {
+          "description": "Exceptions to the standards for one element of the contract (an operation, a path, a schema or an event), each with its reason. The contract stays standard OpenAPI.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rules",
+              "reason"
+            ],
+            "properties": {
+              "rules": {
+                "description": "Ids of the rules that do not apply.",
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "reason": {
+                "description": "Why the standards do not apply to this element.",
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "operation": {
+                "description": "operationId of an operation; covers what it declares inline (parameters, bodies, responses).",
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "description": "A path of the contract, e.g. /oauth/token; covers all its operations.",
+                "type": "string",
+                "minLength": 1
+              },
+              "schema": {
+                "description": "Name of a schema: an entry of components.schemas or the name an inline schema is generated with.",
+                "type": "string",
+                "minLength": 1
+              },
+              "event": {
+                "description": "Name of an event (a key of webhooks).",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "operation"
+                ]
+              },
+              {
+                "required": [
+                  "path"
+                ]
+              },
+              {
+                "required": [
+                  "schema"
+                ]
+              },
+              {
+                "required": [
+                  "event"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "modules": {
+      "description": "Enabled module packs: npm package names or paths relative to this file. Versions are pinned by package.json and its lockfile.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "targets": {
+      "description": "Libraries to generate.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "generator"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "generator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "description": "Language and version of the library, which choose the profile of the generator. Required, except for generators that set it themselves (api-portal builds with the Node.js of the platform).",
+            "$ref": "#/definitions/versioned"
+          },
+          "framework": {
+            "$ref": "#/definitions/versioned"
+          },
+          "artifact": {
+            "description": "Library name, namespace and coordinates. Validated by the generator, which may not need it (api-portal).",
+            "type": "object"
+          },
+          "options": {
+            "description": "Generator-specific options. Validated by the generator.",
+            "type": "object"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "type": "object",
+              "required": [
+                "generator"
+              ],
+              "properties": {
+                "generator": {
+                  "const": "api-portal"
+                }
+              }
+            },
+            "then": {
+              "type": "object",
+              "properties": {
+                "artifact": {
+                  "$ref": "#/definitions/apiPortalArtifact"
+                },
+                "options": {
+                  "$ref": "#/definitions/apiPortalOptions"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "versioned": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+){0,2}$"
+        }
+      }
+    },
+    "apiPortalArtifact": {
+      "description": "The documentation portal is a private npm project (it is deployed, not published).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Name in its package.json. Defaults to <project.name>-<target id>.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "maxLength": 214
+        }
+      }
+    },
+    "apiPortalOptions": {
+      "description": "Options of the api-portal generator: the documentation portal of the API with Swagger UI.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "Title of the portal. Defaults to info.title of the contract.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "tryItOut": {
+          "description": "Enables \"Try it out\" of Swagger UI: the page calls the servers of the contract (https only). Default: false.",
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

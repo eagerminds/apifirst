@@ -1,0 +1,53 @@
+# CI/CD of apifirst, with the reusable workflows of the corporate CI/CD (eagerminds/ci-cd):
+#
+#   workspace  project.yml on the npm workspace (the platform packages and the archetype): npm test,
+#              in the node image of its .tool-versions. On a tag v<version> (cut by release.yml),
+#              publishes the packages to npm (vars.CICD_PUBLISH_NPM: npmjs), with provenance.
+#   contract   projects.yml on a contract project created with the archetype: every library it
+#              generates is tested and packaged in the ci-cd image of its toolchain, as in a contract
+#              repository, and the documentation portal is built. Never published.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  # A tag pushed with GITHUB_TOKEN does not start workflows: then its publish is run by hand.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  workspace:
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    uses: eagerminds/ci-cd/.github/workflows/project.yml@v1
+    with:
+      name: apifirst
+      publish: ${{ github.ref_type == 'tag' }}
+      publish-args: --provenance --sbom
+    secrets: inherit
+
+  # A test of apifirst, not a release of the contract: not on tags (its libraries are 0.1.0-dev.N).
+  contract:
+    if: github.ref_type != 'tag'
+    permissions:
+      contents: read
+      packages: read
+    uses: eagerminds/ci-cd/.github/workflows/projects.yml@v1
+    with:
+      prepare: >-
+        npm ci && npm run build &&
+        node api-archetype/bin/create.mjs build/demo-api-contracts --platform platform &&
+        cd build/demo-api-contracts && npm install --no-audit --no-fund &&
+        npm run check && npx apifirst generate --prerelease dev.${{ github.run_number }} &&
+        jq '.projects |= map(.publish = false)' build/apifirst/projects.json > build/apifirst/ci.json
+      manifest: build/demo-api-contracts/build/apifirst/ci.json

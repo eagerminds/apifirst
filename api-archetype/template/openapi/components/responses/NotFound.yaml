@@ -1,0 +1,5 @@
+description: The resource does not exist.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

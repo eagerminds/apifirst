@@ -1,0 +1,43 @@
+get:
+  operationId: listItems
+  tags: [Items]
+  summary: List items
+  parameters:
+    - $ref: ../components/parameters/Page.yaml
+    - $ref: ../components/parameters/Size.yaml
+  responses:
+    '200':
+      description: A page of items.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/ItemPage.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '401':
+      $ref: ../components/responses/Unauthorized.yaml
+    '500':
+      $ref: ../components/responses/InternalError.yaml
+post:
+  operationId: createItem
+  tags: [Items]
+  summary: Create an item
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/ItemCreate.yaml
+  responses:
+    '201':
+      description: The item was created.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Item.yaml
+    '400':
+      $ref: ../components/responses/BadRequest.yaml
+    '401':
+      $ref: ../components/responses/Unauthorized.yaml
+    '500':
+      $ref: ../components/responses/InternalError.yaml

@@ -1,0 +1,46 @@
+{
+  "name": "@api-first/swift",
+  "version": "1.0.0",
+  "description": "apifirst generator module pack: swift.",
+  "license": "Apache-2.0",
+  "author": "Eager Minds",
+  "keywords": [
+    "openapi",
+    "contract-first",
+    "code-generation",
+    "swift",
+    "ios",
+    "swiftpm"
+  ],
+  "homepage": "https://github.com/eagerminds/apifirst#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eagerminds/apifirst.git",
+    "directory": "platform/packages/swift"
+  },
+  "bugs": "https://github.com/eagerminds/apifirst/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "NOTICE"
+  ],
+  "scripts": {
+    "prepack": "rm -rf dist *.tsbuildinfo && tsc -b"
+  },
+  "peerDependencies": {
+    "@api-first/core": "^1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "@api-first/create-api",
+  "version": "1.0.0",
+  "description": "Creates the base of an apifirst contract project.",
+  "license": "Apache-2.0",
+  "author": "Eager Minds",
+  "keywords": [
+    "openapi",
+    "contract-first",
+    "apifirst",
+    "create",
+    "scaffold"
+  ],
+  "homepage": "https://github.com/eagerminds/apifirst#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eagerminds/apifirst.git",
+    "directory": "api-archetype"
+  },
+  "bugs": "https://github.com/eagerminds/apifirst/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "bin": {
+    "create-api": "bin/create.mjs"
+  },
+  "files": [
+    "bin",
+    "template",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@api-first/core": "1.0.0",
+    "@api-first/java": "1.0.0",
+    "@api-first/php": "1.0.0",
+    "@api-first/api-portal": "1.0.0",
+    "@api-first/swift": "1.0.0",
+    "@api-first/typescript": "1.0.0",
+    "yaml": "2.9.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

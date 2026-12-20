@@ -1,0 +1,14 @@
+# The corporate API portal (the api-portal command of @api-first/api-portal): Swagger UI with the
+# APIs of the published documentation portals of the APIs, those that each contract project
+# generates and deploys (generator api-portal of apifirst). The page reads the catalog.json of each
+# portal in the browser: a new version of an API shows up without building this portal again.
+title: {{titleYaml}}
+
+# "Try it out": the page calls the servers of the contracts (https only).
+tryItOut: false
+
+# The published portals, in the order of the API selector: https addresses, or paths relative to
+# this portal when they are on the same site. Those of another site must allow it with CORS.
+portals: []
+#   - https://docs.example.com/orders/
+#   - ../products/

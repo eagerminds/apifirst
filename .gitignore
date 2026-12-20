@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+# código fuente del comando build, no una salida de compilación
+!platform/packages/core/src/build/
+target/
+vendor/
+*.tsbuildinfo
+.DS_Store
+.phpunit.result.cache
+composer.lock
+# los ejemplos instalan las librerías desde los paquetes recién generados
+**/examples/**/package-lock.json
+*.tgz
+.idea/

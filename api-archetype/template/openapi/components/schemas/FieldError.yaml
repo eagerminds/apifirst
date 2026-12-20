@@ -1,0 +1,8 @@
+type: object
+description: A validation error on a single field.
+required: [field, message]
+properties:
+  field:
+    type: string
+  message:
+    type: string

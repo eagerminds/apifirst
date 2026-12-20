@@ -1,0 +1,45 @@
+{
+  "name": "@api-first/create-api-portal",
+  "version": "1.0.0",
+  "description": "Creates a corporate API portal: Swagger UI with the APIs of the published documentation portals of several APIs.",
+  "license": "Apache-2.0",
+  "author": "Eager Minds",
+  "keywords": [
+    "openapi",
+    "swagger-ui",
+    "api-portal",
+    "apifirst",
+    "create",
+    "scaffold"
+  ],
+  "homepage": "https://github.com/eagerminds/apifirst#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eagerminds/apifirst.git",
+    "directory": "api-portal-archetype"
+  },
+  "bugs": "https://github.com/eagerminds/apifirst/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "bin": {
+    "create-api-portal": "bin/create.mjs"
+  },
+  "files": [
+    "bin",
+    "template",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@api-first/core": "1.0.0",
+    "@api-first/api-portal": "1.0.0",
+    "yaml": "2.9.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

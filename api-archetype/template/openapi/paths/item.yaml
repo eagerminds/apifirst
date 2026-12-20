@@ -1,0 +1,19 @@
+parameters:
+  - $ref: ../components/parameters/ItemId.yaml
+get:
+  operationId: getItem
+  tags: [Items]
+  summary: Get an item
+  responses:
+    '200':
+      description: The item.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Item.yaml
+    '401':
+      $ref: ../components/responses/Unauthorized.yaml
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+    '500':
+      $ref: ../components/responses/InternalError.yaml

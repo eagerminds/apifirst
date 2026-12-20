@@ -1,0 +1,19 @@
+# Dependency updates of the portal: new versions of apifirst (@api-first/*, one pull request for all
+# of them), of the Node.js image and of the shared workflow.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      apifirst:
+        patterns: ["@api-first/*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

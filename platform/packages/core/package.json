@@ -1,0 +1,62 @@
+{
+  "name": "@api-first/core",
+  "version": "1.0.0",
+  "description": "Core of the contract-first platform: contract bundling, standards, compatibility analysis, module loading and the apifirst CLI.",
+  "license": "Apache-2.0",
+  "author": "Eager Minds",
+  "keywords": [
+    "openapi",
+    "contract-first",
+    "api",
+    "code-generation",
+    "semver",
+    "cli"
+  ],
+  "homepage": "https://github.com/eagerminds/apifirst#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eagerminds/apifirst.git",
+    "directory": "platform/packages/core"
+  },
+  "bugs": "https://github.com/eagerminds/apifirst/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "bin": {
+    "apifirst": "bin/apifirst.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./sdk": {
+      "types": "./dist/src/sdk.d.ts",
+      "default": "./dist/src/sdk.js"
+    },
+    "./testing": {
+      "types": "./dist/src/testing.d.ts",
+      "default": "./dist/src/testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "dist/src",
+    "schemas",
+    "NOTICE"
+  ],
+  "scripts": {
+    "prepack": "rm -rf dist *.tsbuildinfo && tsc -b"
+  },
+  "dependencies": {
+    "@seriousme/openapi-schema-validator": "2.12.0",
+    "ajv": "8.20.0",
+    "semver": "7.8.6",
+    "yaml": "2.9.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

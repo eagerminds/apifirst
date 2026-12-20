@@ -1,0 +1,24 @@
+/** Programmatic API of the platform. The CLI (`apifirst`) is the stable interface for CI/CD. */
+export { main } from './cli/main.js';
+export { loadProject, type Project, type ProjectConfig, type TargetConfig } from './config/project.js';
+export { bundleContract, canonicalDocument, type BundledContract } from './contract/bundle.js';
+export { loadContract, modelOf, type LoadedContract } from './contract/load.js';
+export { buildModel } from './model/build.js';
+export type * from './model/types.js';
+export { corporateRules } from './standards/corporate.js';
+export { validateContract, type ValidationReport, type ReportedFinding, type ReportedException } from './standards/validate.js';
+export { analyzeProject, evaluate, pendingDeclaration, type Analysis, type CompatibilityReport, type ReportedChange } from './compat/analyze.js';
+export { loadBaseline, writeBaseline, type Baseline, type ReleaseInfo } from './compat/baseline.js';
+export { type Change, type ChangeLevel, type Impact } from './compat/changes.js';
+export { loadDeclarations, declarationTemplate, type Declaration } from './compat/declarations.js';
+export { diffHttp } from './compat/http-diff.js';
+export { cutRelease, setInfoVersion } from './compat/release.js';
+export { diffSurfaces, type Surface } from './compat/surface.js';
+export { artifactVersion, nextVersion } from './compat/versioning.js';
+export { generateLibraries, publishedContract, publishedReleases, type GeneratedLibrary } from './generate/generate.js';
+export { writeLibraries, manifestOf, MANIFEST_FILE, type ArtifactsReport, type ArtifactEntry, type LibraryManifest } from './generate/output.js';
+export { loadModules, type LoadedModules } from './modules/loader.js';
+export { resolveTarget, selectProfile } from './modules/profiles.js';
+export { cicdManifest, runnerImage, toolVersions, RUNNER_CACHES, type CicdProject } from './cicd/cicd.js';
+export { cacheVolume } from './build/docker.js';
+export { PlatformError } from './util/errors.js';

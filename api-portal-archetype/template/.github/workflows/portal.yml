@@ -1,0 +1,28 @@
+# Pipeline of the portal: the reusable workflow project.yml of the corporate CI/CD (eagerminds/ci-cd),
+# in the Node.js image of .tool-versions. cicd test runs npm test (writes the portal with the
+# portals of portal.yaml, builds it and checks the page) and cicd package runs
+# npm run build and packages build/portal/dist as a static site. The portal is never published as a
+# package, and this workflow does not deploy it: where and how is up to the project (see the README).
+name: portal
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read    # the images of ci-cd
+
+concurrency:
+  group: portal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portal:
+    uses: eagerminds/ci-cd/.github/workflows/project.yml@v1
+    with:
+      publish: false
+      env: '{"CICD_PACKAGE_KIND": "static", "CICD_STATIC_DIR": "build/portal/dist"}'
+    secrets: inherit

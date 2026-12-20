@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidad de seguridad
+    url: https://github.com/eagerminds/apifirst/security/advisories/new
+    about: No la publiques en un issue; usa el informe privado de vulnerabilidades.

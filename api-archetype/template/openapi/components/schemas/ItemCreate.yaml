@@ -1,0 +1,8 @@
+type: object
+description: Data required to create an item.
+required: [name]
+properties:
+  name:
+    type: string
+    minLength: 1
+    maxLength: 120

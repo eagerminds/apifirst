@@ -1,0 +1,10 @@
+post:
+  operationId: itemCreated
+  summary: An item was created
+  description: Sample event; rename it, replace it with the events of the API or remove the webhooks section.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/Item.yaml

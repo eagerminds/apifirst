@@ -1,0 +1,30 @@
+# Dependency updates of apifirst. The versions that generated libraries use (Spring Boot, Jackson,
+# Angular, PHPUnit...) live in the profiles of each generator and are updated by hand.
+version: 2
+updates:
+  # The root workspace: the packages of the platform and the archetype share package-lock.json.
+  - package-ecosystem: npm
+    directories: ["/"]
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+  # The Node.js image is the same in every Dockerfile; when it changes, NODE_VERSION in
+  # api-archetype/bin/create.mjs and .tool-versions follow (a test of the archetype checks it).
+  # The images that build the generated libraries are those of ci-cd for the toolchain of each
+  # target, not FROM lines.
+  - package-ecosystem: docker
+    directories: ["/"]
+    schedule:
+      interval: weekly
+    groups:
+      docker:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directories: ["/", "/api-archetype/template"]
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

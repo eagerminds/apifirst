@@ -1,0 +1,38 @@
+name: Error
+description: Algo de apifirst no funciona como dice la documentación.
+labels: [error]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Versión de apifirst
+      description: La de @api-first/core en package.json.
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Dónde
+      options:
+        - validate (estándares)
+        - analyze (compatibilidad y versión)
+        - generate (código generado)
+        - release
+        - api-archetype
+        - pipeline generado (GitHub Actions con eagerminds/ci-cd)
+        - documentación
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué pasa y qué esperabas
+      description: El comando, su salida y, si es código generado, el target (generador, lenguaje y framework).
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Fragmento del contrato que lo reproduce
+      render: yaml

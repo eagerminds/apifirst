@@ -1,0 +1,25 @@
+# Development environment of apifirst: Node.js in Docker (Dockerfile), nothing else is needed on the
+# machine.
+#
+#   docker compose run --rm node npm install
+#   docker compose run --rm node npm test
+#
+# The repository is mounted at its own path, and the Docker engine of the machine through its
+# socket: apifirst build and install, and the package test with APIFIRST_DOCKER_TESTS=1, start the
+# ci-cd image of each library on it. The images are in GitHub Packages: log in once, in the
+# container (the docker-config volume keeps it): docker compose run --rm node docker login ghcr.io
+services:
+  node:
+    build: .
+    working_dir: ${PWD}
+    volumes:
+      - .:${PWD}
+      - npm-cache:/root/.npm
+      - docker-config:/root/.docker
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      APIFIRST_DOCKER_TESTS: ${APIFIRST_DOCKER_TESTS:-}
+      APIFIRST_CICD_VERSION: ${APIFIRST_CICD_VERSION:-}
+volumes:
+  npm-cache:
+  docker-config:

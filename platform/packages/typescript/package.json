@@ -1,0 +1,49 @@
+{
+  "name": "@api-first/typescript",
+  "version": "1.0.0",
+  "description": "apifirst generator module pack: typescript and javascript.",
+  "license": "Apache-2.0",
+  "author": "Eager Minds",
+  "keywords": [
+    "openapi",
+    "contract-first",
+    "code-generation",
+    "typescript",
+    "javascript",
+    "nodejs",
+    "angular",
+    "react",
+    "hono"
+  ],
+  "homepage": "https://github.com/eagerminds/apifirst#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eagerminds/apifirst.git",
+    "directory": "platform/packages/typescript"
+  },
+  "bugs": "https://github.com/eagerminds/apifirst/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "NOTICE"
+  ],
+  "scripts": {
+    "prepack": "rm -rf dist *.tsbuildinfo && tsc -b"
+  },
+  "peerDependencies": {
+    "@api-first/core": "^1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

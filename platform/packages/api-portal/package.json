@@ -1,0 +1,57 @@
+{
+  "name": "@api-first/api-portal",
+  "version": "1.0.0",
+  "description": "apifirst generator module pack: api-portal, the documentation portal of an API (Swagger UI with every published version of its contract), and the api-portal command, the corporate portal that gathers the published portals of several APIs.",
+  "license": "Apache-2.0",
+  "author": "Eager Minds",
+  "keywords": [
+    "openapi",
+    "contract-first",
+    "code-generation",
+    "api-portal",
+    "swagger-ui",
+    "documentation"
+  ],
+  "homepage": "https://github.com/eagerminds/apifirst#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eagerminds/apifirst.git",
+    "directory": "platform/packages/api-portal"
+  },
+  "bugs": "https://github.com/eagerminds/apifirst/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./portal": {
+      "types": "./dist/src/portal.d.ts",
+      "default": "./dist/src/portal.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "api-portal": "bin/api-portal.js"
+  },
+  "files": [
+    "bin",
+    "dist/src",
+    "NOTICE"
+  ],
+  "scripts": {
+    "prepack": "rm -rf dist *.tsbuildinfo && tsc -b"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "peerDependencies": {
+    "@api-first/core": "^1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

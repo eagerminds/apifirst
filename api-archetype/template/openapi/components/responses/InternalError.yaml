@@ -1,0 +1,5 @@
+description: Unexpected error.
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml

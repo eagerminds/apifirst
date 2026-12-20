@@ -1,0 +1,7 @@
+name: itemId
+in: path
+required: true
+description: Identifier of the item.
+schema:
+  type: string
+  format: uuid

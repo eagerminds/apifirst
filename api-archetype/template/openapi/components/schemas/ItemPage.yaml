@@ -1,0 +1,24 @@
+type: object
+description: A page of items.
+required: [items, page, size, totalItems, totalPages]
+properties:
+  items:
+    type: array
+    items:
+      $ref: ./Item.yaml
+  page:
+    type: integer
+    format: int32
+    minimum: 0
+  size:
+    type: integer
+    format: int32
+    minimum: 1
+  totalItems:
+    type: integer
+    format: int64
+    minimum: 0
+  totalPages:
+    type: integer
+    format: int32
+    minimum: 0

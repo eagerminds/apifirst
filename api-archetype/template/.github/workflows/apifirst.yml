@@ -1,0 +1,42 @@
+# Pipeline of the contract project: the reusable workflow projects.yml of the corporate CI/CD
+# (eagerminds/ci-cd). apifirst validates, analyzes and generates the libraries and the documentation
+# portal, and leaves their list in build/apifirst/projects.json; ci-cd tests, packages and, from the
+# default branch and from tags v<version>, publishes each one in the image of its toolchain, and
+# deploys the portal. On a pull request, the compatibility report is a comment and the approvals
+# that the changes need are required. Configuration (variables of the organization or repository):
+# CICD_PUBLISH_<ECOSYSTEM> (where each ecosystem is published) and APIFIRST_DEPLOY (where the portal
+# is deployed, e.g. "docs: github-pages"); see the README.
+name: apifirst
+
+on:
+  pull_request:
+  pull_request_review:
+    types: [submitted, dismissed]
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: apifirst-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
+jobs:
+  pipeline:
+    uses: eagerminds/ci-cd/.github/workflows/projects.yml@v1
+    with:
+      # The version of the run: the release on a tag v<version>; <next>-dev.<run> otherwise.
+      prepare: >-
+        npm ci && npm run check &&
+        npx apifirst generate ${{ github.ref_type != 'tag' && format('--prerelease dev.{0}', github.run_number) || '' }}
+      manifest: build/apifirst/projects.json
+      pr-comment-file: build/apifirst/compatibility-report.md
+      approvals-file: build/apifirst/approval.json
+      deploy: ${{ vars.APIFIRST_DEPLOY }}
+      deploy-environment: api-docs
+    secrets: inherit

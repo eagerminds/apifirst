@@ -1,0 +1,20 @@
+name: Petición
+description: Un generador, una versión de lenguaje o framework, una regla o una opción nuevos.
+labels: [petición]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Qué necesitas y para qué
+      description: Por ejemplo, un cliente para Kotlin, Spring Boot 4.3, una excepción a una regla que no encaja con un caso real.
+    validations:
+      required: true
+  - type: input
+    id: team
+    attributes:
+      label: Equipo y API
+      description: Quién lo necesita y en qué proyecto de contrato.
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Cómo lo resuelves ahora

@@ -1,0 +1,24 @@
+type: object
+description: Error details following RFC 9457 (Problem Details for HTTP APIs).
+required: [type, title, status]
+properties:
+  type:
+    description: URI identifying the kind of problem.
+    type: string
+    format: uri
+  title:
+    type: string
+  status:
+    type: integer
+    format: int32
+    minimum: 100
+    maximum: 599
+  detail:
+    type: string
+  instance:
+    type: string
+  errors:
+    description: Validation errors, one per rejected field.
+    type: array
+    items:
+      $ref: ./FieldError.yaml

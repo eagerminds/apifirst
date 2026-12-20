@@ -1,0 +1,3 @@
+# Every text file is stored and checked out with LF line endings, also on Windows: the contract and
+# the release baseline must be byte for byte the same on every machine and in CI/CD.
+* text=auto eol=lf

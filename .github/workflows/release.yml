@@ -1,0 +1,32 @@
+# Release of apifirst (Actions > Release > Run workflow): the reusable workflow release.yml of
+# eagerminds/ci-cd. It sets the next version on every package of the workspace (lockstep, with the
+# ranges between them and the lockfile), requires its section in CHANGELOG.md and pushes the tag
+# v<version>, whose CI run publishes the packages to npm.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: Part of the version to increment
+        type: choice
+        options: [patch, minor, major]
+        default: minor
+      version:
+        description: Version to release instead (e.g. 1.0.0); empty to increment
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  release:
+    uses: eagerminds/ci-cd/.github/workflows/release.yml@v1
+    with:
+      increment: ${{ inputs.increment }}
+      # An explicit version also when package.json declares one that was never tagged (cicd
+      # release would release it as it is).
+      args: --changelog${{ inputs.version != '' && format(' --release-version {0}', inputs.version) || '' }}
+    secrets: inherit
