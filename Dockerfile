@@ -5,7 +5,7 @@
 # repository is not copied into it: compose.yaml mounts it, so commands work on the files of the
 # machine. CI/CD runs the same commands in the node image of ci-cd.
 FROM docker:29-cli AS docker
-FROM node:26.15.0-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 COPY --from=docker /usr/local/bin/docker /usr/local/bin/docker
 ENV NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false
